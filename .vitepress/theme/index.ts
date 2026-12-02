@@ -4,7 +4,12 @@ import DefaultTheme from 'vitepress/theme'
 import type { Theme } from 'vitepress'
 import './custom.css'
 
-const heroChecks = ['Multi-user', 'Multi-tenant', 'Multi-storage', 'Multi-language']
+const heroChecks = [
+  { label: 'Multi-user', link: '/dashboard/users' },
+  { label: 'Multi-storage', link: '/features/upload-storage' },
+  { label: 'Multi-language', link: '/settings/languages' },
+  { label: 'Multi-provider login', link: '/features/login-providers' },
+]
 
 const checkIcon = () =>
   h(
@@ -31,7 +36,9 @@ export default {
         h(
           'ul',
           { class: 'hero-checks' },
-          heroChecks.map((label) => h('li', { class: 'hero-check' }, [checkIcon(), label])),
+          heroChecks.map(({ label, link }) =>
+            h('li', null, [h('a', { class: 'hero-check', href: withBase(link) }, [checkIcon(), label])]),
+          ),
         ),
       'aside-ads-before': () =>
         h(

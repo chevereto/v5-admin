@@ -168,6 +168,12 @@
   font-weight: 500;
   line-height: 1.4;
   color: var(--vp-c-text-2);
+  text-decoration: none;
+  transition: color 0.25s;
+}
+
+.hero-check:hover {
+  color: var(--vp-c-brand-1);
 }
 
 .hero-check-icon {
