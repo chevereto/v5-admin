@@ -11,7 +11,7 @@ The user menu shows a second group labelled **Administrator** (or **Manager** fo
 | Password    | `/settings/password`    | Change your password, or create one if you signed up with a login provider        |
 | Security    | `/settings/security`    | Turn [two-factor authentication](security.md#two-factor-authentication) on or off |
 | API         | `/settings/api`         | View or regenerate your API key                                                   |
-| Connections | `/settings/connections` | Link or unlink [login providers](../features/login-providers.md)                  |
+| Connections | `/settings/connections` | Link or unlink [login providers](../integrations/login-providers.md)                  |
 | Homepage    | `/settings/homepage`    | Customize the homepage when the website runs in single profile mode               |
 
 Some tabs show only when their feature is in use:

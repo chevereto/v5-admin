@@ -2,6 +2,26 @@
 
 `/dashboard/settings/site-storage`
 
+Site storage lets you offload website assets, such as avatars and profile backgrounds, to an external server. It works the same way as [Upload storage](upload-storage.md), but for the files that make up your website instead of the files uploaded by users.
+
+::: tip Upload storage
+Check the [Upload storage](upload-storage.md) documentation to control where user-uploaded files are stored.
+:::
+
+## How it works
+
+Site storage routes website assets to a single configured external server. That server exposes the files over HTTP, so visitors load these assets directly without hitting your origin.
+
+Unlike Upload storage, which can use several storage servers at once, Site storage uses one storage server.
+
+## Storage URL
+
+Site storage uses the Storage URL as a base URL to map stored assets to their public location, exactly as described in [Upload storage](upload-storage.md#storage-url). You can also put a [CDN](upload-storage.md#storage-url-with-cdn) in front of it.
+
+## Providers
+
+Site storage supports Alibaba Cloud OSS, Amazon S3, Backblaze B2, FTP, Google Cloud, Local, Microsoft Azure, OpenStack, S3 Compatible and SFTP. Check [Storage providers](../integrations/storage-providers.md) for setup instructions for each one.
+
 ## Storage values (common)
 
 ### Bucket

@@ -6,9 +6,9 @@ import './custom.css'
 
 const heroChecks = [
   { label: 'Multi-user', link: '/dashboard/users' },
-  { label: 'Multi-storage', link: '/features/upload-storage' },
+  { label: 'Multi-storage', link: '/settings/upload-storage' },
   { label: 'Multi-language', link: '/settings/languages' },
-  { label: 'Multi-provider login', link: '/features/login-providers' },
+  { label: 'Multi-provider login', link: '/integrations/login-providers' },
 ]
 
 const checkIcon = () =>

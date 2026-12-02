@@ -1,66 +1,10 @@
-# Upload storage
+# Storage providers
 
-Upload storage lets you offload user-uploaded files to one or more external servers. This reduces the load on your origin server, improves reliability, and makes it easier to scale traffic for uploaded assets.
+Chevereto supports a wide range of storage providers for both [Upload storage](../settings/upload-storage.md) and [Site storage](../settings/site-storage.md). This page lists each provider and how to set it up.
 
-::: tip Asset storage
-Check the [Site storage](../settings/site-storage.md) documentation to control where website assets (backgrounds, avatars, etc.) are stored.
+::: tip Storage values
+Check [Upload storage settings](../settings/upload-storage.md) and [Site storage settings](../settings/site-storage.md) for the values each provider requires.
 :::
-
-## How it works
-
-Upload storage works by routing file uploads to a configured external server. That server exposes the files over HTTP, so users and visitors can access uploaded images directly without hitting your origin.
-
-## Storage URL
-
-The storage server must provide a publicly accessible URL for reading files. Check your service provider's documentation for the correct URL format.
-
-Chevereto uses the Storage URL as a base URL to map stored files to their public location.
-
-**Amazon S3 with direct storage:**
-
-| Property     | Value                                        |
-| ------------ | -------------------------------------------- |
-| Bucket       | my-bucket                                    |
-| Storage URL  | https://s3.amazonaws.com/my-bucket/          |
-| Stored image | my-bucket/image.jpg                          |
-| Mapped URL   | https://s3.amazonaws.com/my-bucket/image.jpg |
-
-::: warning Use a CNAME
-It is recommended to use a URL that matches your own domain. Take advantage of a [CNAME record](https://en.wikipedia.org/wiki/CNAME_record) to avoid exposing your storage provider's domain directly.
-:::
-
-**Amazon S3 with folder-based storage and custom CNAME (`img.domain.com`):**
-
-| Property     | Value                                                 |
-| ------------ | ----------------------------------------------------- |
-| Bucket       | my-bucket                                             |
-| Storage URL  | https://img.domain.com/my-bucket/                     |
-| Stored image | /my-bucket/2020/10/06/image.jpg                       |
-| Mapped URL   | https://img.domain.com/my-bucket/2020/10/06/image.jpg |
-
-## Storage URL with CDN
-
-To use a CDN, create a pull zone at your CDN provider pointing to the origin Storage URL.
-
-For Amazon S3, the origin URL looks like:
-
-```text
-https://s3.amazonaws.com/my-bucket/
-```
-
-Your CDN will provide a URL such as:
-
-```text
-https://pullzone-url.at.cdn-service.com/
-```
-
-Adding a CNAME record for the CDN URL lets you use a custom Storage URL like:
-
-```text
-https://s3-cdn.domain.com/
-```
-
-## Lifecycle settings
 
 ::: danger Disable lifecycle policies
 Some cloud storage providers offer a "lifecycle" feature that retains copies of all file states (modified, deleted, etc.). This can significantly increase your storage costs.
@@ -68,13 +12,11 @@ Some cloud storage providers offer a "lifecycle" feature that retains copies of 
 Always disable lifecycle policies on your storage bucket. If prompted, select **keep only the last version of the file**.
 :::
 
-## Providers
-
-### Alibaba Cloud OSS
+## Alibaba Cloud OSS
 
 The Alibaba Cloud OSS API uploads images to [Alibaba Cloud (Aliyun) Object Storage System (OSS)](https://www.alibabacloud.com/product/oss/).
 
-### Amazon S3
+## Amazon S3
 
 The Amazon S3 API uploads images to an [Amazon S3](https://en.wikipedia.org/wiki/Amazon_S3) bucket. An [Amazon Web Services](https://aws.amazon.com/) (AWS) account is required.
 
@@ -92,9 +34,9 @@ The Amazon S3 API uploads images to an [Amazon S3](https://en.wikipedia.org/wiki
    - Under Block Public Access, leave **Block all public access** unchecked so objects are publicly accessible
    - Under Bucket Versioning, select **Disable**
 
-To use a custom domain, follow the AWS [CNAME documentation](https://docs.aws.amazon.com/AmazonS3/latest/dev/VirtualHosting.html#VirtualHostingCustomURLs). Otherwise, ensure the [Storage URL](#storage-url) ends with `/<your_bucket_name>/`.
+To use a custom domain, follow the AWS [CNAME documentation](https://docs.aws.amazon.com/AmazonS3/latest/dev/VirtualHosting.html#VirtualHostingCustomURLs). Otherwise, ensure the [Storage URL](../settings/upload-storage.md#storage-url) ends with `/<your_bucket_name>/`.
 
-### Backblaze B2
+## Backblaze B2
 
 The Backblaze B2 API uploads images to [Backblaze's cloud storage](https://www.backblaze.com/b2/cloud-storage.html).
 
@@ -124,11 +66,11 @@ The Backblaze B2 API uploads images to [Backblaze's cloud storage](https://www.b
 | keyID          | Storage key (Account ID)                |
 | applicationKey | Storage secret (Master Application Key) |
 
-### FTP
+## FTP
 
 The FTP API uploads images to any server implementing the [File Transfer Protocol](https://en.wikipedia.org/wiki/File_Transfer_Protocol).
 
-### Google Cloud
+## Google Cloud
 
 The Google Cloud API uploads images to a Google Cloud Storage bucket. A [Google Cloud](https://cloud.google.com/) service account with [Cloud Storage enabled](https://cloud.google.com/storage/docs/signup) is required.
 
@@ -145,15 +87,15 @@ The Google Cloud API uploads images to a Google Cloud Storage bucket. A [Google 
 5. Open your new service account under **Service Accounts**, go to **Keys**, and create a new **JSON key**
 6. Your browser will download a JSON file — paste its entire contents into Chevereto's **Secret Key** field
 
-### Local
+## Local
 
 The [Local API](../settings/upload-storage.md#local) uploads images to any filesystem path on the server.
 
-### Microsoft Azure
+## Microsoft Azure
 
 The Microsoft Azure API uploads images to [Microsoft Azure Storage](https://azure.microsoft.com/services/storage/).
 
-### OpenStack
+## OpenStack
 
 The [OpenStack API](../settings/upload-storage.md#openstack) uploads images to an [OpenStack](https://en.wikipedia.org/wiki/OpenStack) container.
 
@@ -168,7 +110,7 @@ The [OpenStack API](../settings/upload-storage.md#openstack) uploads images to a
 | Tenant name  | Your project ID (found in OpenStack Horizon under CURRENT PROJECT) |
 | URL          | Your container's public access URL                                 |
 
-### S3 Compatible
+## S3 Compatible
 
 The S3 Compatible API uploads images to any server implementing the Amazon S3 standard ("AWS S3 API"). Configuration is identical to Amazon S3, with the addition of a custom provider endpoint.
 
@@ -199,6 +141,6 @@ The S3 Compatible API uploads images to any server implementing the Amazon S3 st
 - LeoFS (S3 support in gateway mode)
 - Garage (Deuxfleurs)
 
-### SFTP
+## SFTP
 
 The SFTP API uploads images to any server implementing the [SSH File Transfer Protocol](https://en.wikipedia.org/wiki/SSH_File_Transfer_Protocol).

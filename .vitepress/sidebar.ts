@@ -18,7 +18,7 @@ export const structure: Record<string, Record<string, string>> = {
     'account/': 'Account',
     'dashboard/': 'Dashboard',
     'settings/': 'Settings',
-    'features/': 'Features',
+    'integrations/': 'Integrations',
   },
 
   account: {
@@ -68,14 +68,19 @@ export const structure: Record<string, Record<string, string>> = {
     'watermarks.md': 'Watermarks',
     'website.md': 'Website settings',
   },
-  features: {
-    'upload-storage.md': 'Upload storage',
+  integrations: {
+    'storage-providers.md': 'Storage providers',
     'login-providers.md': 'Login providers',
+    'captcha-providers.md': 'CAPTCHA providers',
+    'comments.md': 'Comments',
+    'akismet.md': 'Akismet',
+    'stopforumspam.md': 'StopForumSpam',
+    'project-arachnid.md': 'Project Arachnid',
   },
 }
 
 /** Top-level sections that get a nav entry. */
-export const navSections = ['account', 'dashboard', 'settings', 'features']
+export const navSections = ['account', 'dashboard', 'settings', 'integrations']
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const ignored = new Set(['node_modules', 'public', 'src'])

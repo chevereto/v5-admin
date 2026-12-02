@@ -2,6 +2,70 @@
 
 `/dashboard/settings/upload-storage`
 
+Upload storage lets you offload user-uploaded files to one or more external servers. This reduces the load on your origin server, improves reliability, and makes it easier to scale traffic for uploaded assets.
+
+::: tip Asset storage
+Check the [Site storage](site-storage.md) documentation to control where website assets (backgrounds, avatars, etc.) are stored.
+:::
+
+## How it works
+
+Upload storage works by routing file uploads to a configured external server. That server exposes the files over HTTP, so users and visitors can access uploaded images directly without hitting your origin.
+
+## Storage URL
+
+The storage server must provide a publicly accessible URL for reading files. Check your service provider's documentation for the correct URL format.
+
+Chevereto uses the Storage URL as a base URL to map stored files to their public location.
+
+**Amazon S3 with direct storage:**
+
+| Property     | Value                                        |
+| ------------ | -------------------------------------------- |
+| Bucket       | my-bucket                                    |
+| Storage URL  | https://s3.amazonaws.com/my-bucket/          |
+| Stored image | my-bucket/image.jpg                          |
+| Mapped URL   | https://s3.amazonaws.com/my-bucket/image.jpg |
+
+::: warning Use a CNAME
+It is recommended to use a URL that matches your own domain. Take advantage of a [CNAME record](https://en.wikipedia.org/wiki/CNAME_record) to avoid exposing your storage provider's domain directly.
+:::
+
+**Amazon S3 with folder-based storage and custom CNAME (`img.domain.com`):**
+
+| Property     | Value                                                 |
+| ------------ | ----------------------------------------------------- |
+| Bucket       | my-bucket                                             |
+| Storage URL  | https://img.domain.com/my-bucket/                     |
+| Stored image | /my-bucket/2020/10/06/image.jpg                       |
+| Mapped URL   | https://img.domain.com/my-bucket/2020/10/06/image.jpg |
+
+## Storage URL with CDN
+
+To use a CDN, create a pull zone at your CDN provider pointing to the origin Storage URL.
+
+For Amazon S3, the origin URL looks like:
+
+```text
+https://s3.amazonaws.com/my-bucket/
+```
+
+Your CDN will provide a URL such as:
+
+```text
+https://pullzone-url.at.cdn-service.com/
+```
+
+Adding a CNAME record for the CDN URL lets you use a custom Storage URL like:
+
+```text
+https://s3-cdn.domain.com/
+```
+
+## Providers
+
+Upload storage supports Alibaba Cloud OSS, Amazon S3, Backblaze B2, FTP, Google Cloud, Local, Microsoft Azure, OpenStack, S3 Compatible and SFTP. Check [Storage providers](../integrations/storage-providers.md) for setup instructions for each one.
+
 ## Adding storages
 
 Click on "Add storage".

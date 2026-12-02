@@ -18,7 +18,7 @@ To turn it off, go to the same tab and click **Disable**. Administrators can als
 
 Passwords must be 6 to 128 characters long. For admin accounts, use a long, unique password made by a password manager.
 
-Change your password at **Settings > Password** (`/settings/password`). If you signed up with a [login provider](../features/login-providers.md), you can create a password there too.
+Change your password at **Settings > Password** (`/settings/password`). If you signed up with a [login provider](../integrations/login-providers.md), you can create a password there too.
 
 ## Email address
 

@@ -5,7 +5,9 @@ const SITE_URL = 'https://v5-admin.chevereto.com'
 
 // Pages that were renamed (was .vuepress/enhanceApp-project.js).
 const legacyRedirects: Record<string, string> = {
-  '/features/external-storage': '/features/upload-storage',
+  '/features/external-storage': '/settings/upload-storage',
+  '/features/upload-storage': '/settings/upload-storage',
+  '/features/login-providers': '/integrations/login-providers',
   '/settings/asset-storage': '/settings/site-storage',
   '/settings/external-storage': '/settings/upload-storage',
 }

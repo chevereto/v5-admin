@@ -4,7 +4,7 @@
 
 ## Comments API
 
-Determines the comment API to use.
+Determines the comment API to use. See [Comments](../integrations/comments.md) for how to set up each option.
 
 | Value           | Effect                                            |
 | --------------- | ------------------------------------------------- |
@@ -63,7 +63,7 @@ Code you enter in this section will be printed in all views.
 
 ## Akismet spam protection
 
-Toggles usage of [Akismet](https://akismet.com/) service.
+Toggles usage of [Akismet](https://akismet.com/) service. See [Akismet](../integrations/akismet.md) for what is checked and how to get an API key.
 
 | Value    | Effect          |
 | -------- | --------------- |
@@ -80,7 +80,7 @@ Toggles usage of [Akismet](https://akismet.com/) service.
 
 ## StopForumSpam spam protection
 
-Toggles usage of [Stop Forum Spam](https://stopforumspam.com/) service.
+Toggles usage of [Stop Forum Spam](https://stopforumspam.com/) service. See [StopForumSpam](../integrations/stopforumspam.md) for what is checked.
 
 | Value    | Effect                  |
 | -------- | ----------------------- |
@@ -100,13 +100,14 @@ Toggles usage of [CAPTCHA](https://en.wikipedia.org/wiki/CAPTCHA).
 
 *Applies only if `CAPTCHA` is set to `Enabled`.
 
-Determines the CAPTCHA API.
+Determines the CAPTCHA API. See [CAPTCHA providers](../integrations/captcha-providers.md) for how to get the keys for each provider.
 
-| Value        | Effect           |
-| ------------ | ---------------- |
-| reCAPTCHA v2 | Use reCAPTCHA v2 |
-| reCAPTCHA v3 | Use reCAPTCHA v3 |
-| hCaptcha     | Use hCaptcha     |
+| Value                | Effect                   |
+| -------------------- | ------------------------ |
+| reCAPTCHA v2         | Use reCAPTCHA v2         |
+| reCAPTCHA v3         | Use reCAPTCHA v3         |
+| hCaptcha             | Use hCaptcha             |
+| Cloudflare Turnstile | Use Cloudflare Turnstile |
 
 ## CAPTCHA site key
 
@@ -152,7 +153,7 @@ Toggle showing (forced) CAPTCHA on contact page.
 
 ## Project Arachnid Shield
 
-Toggles usage of [Project Arachnid Shield](https://projectarachnid.ca/shield) service.
+Toggles usage of [Project Arachnid Shield](https://projectarachnid.ca/shield) service. See [Project Arachnid](../integrations/project-arachnid.md) for how it works and how to get API access.
 
 | Value    | Effect                          |
 | -------- | ------------------------------- |
