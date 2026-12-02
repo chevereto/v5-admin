@@ -22,7 +22,12 @@ export const structure: Record<string, Record<string, string>> = {
   },
 
   account: {
-    'README.md': 'Account',
+    'README.md': 'Overview',
+    'roles.md': 'Roles',
+    'granting-roles.md': 'Give a user a role',
+    'settings.md': 'Account settings',
+    'security.md': 'Security',
+    'recovery.md': 'Recover access',
   },
   dashboard: {
     'home.md': 'Home',

@@ -20,7 +20,7 @@ hero:
 features:
   - icon: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>'
     title: Account
-    details: Manage the admin account and grant the administrator role to other users.
+    details: Manage admin accounts, user roles, account security and access recovery.
     link: /account/
     linkText: Account
   - icon: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>'
@@ -60,11 +60,12 @@ Check the [Chevereto V5 user manual](https://v5-user.chevereto.com/).
 </div>
 <div class="home-card">
 
-### Links
+### <svg class="home-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg> Links
 
-* [Website](https://chevereto.com/)
-* [Docs](https://v5-docs.chevereto.com/)
-* [Releases](https://releases.chevereto.com/)
+* [Website](https://chevereto.com)
+* [Docs](https://v5-docs.chevereto.com)
+* [Releases](https://releases.chevereto.com)
+* [All resources](https://v5-docs.chevereto.com/introduction/get-started/links)
 
 </div>
 </div>
