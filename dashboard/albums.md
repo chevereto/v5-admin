@@ -2,13 +2,18 @@
 
 `/dashboard/albums`
 
-At **Dashboard Albums** you can administer all the albums created in the system. It provides a full-screen grid listing of every album across all users, with tools to sort, browse, and bulk-manage content.
+At **Dashboard Albums** you can administer every album in the system, across all users. Use it to browse all albums, open any of them, and delete albums one at a time or in bulk.
 
 ## Listing
 
-Albums are displayed as a responsive grid. Each card shows the album cover image (or a placeholder when the album has no files), the album name, and the file count. Share and like buttons are visible on each card.
+Albums are displayed as a full-screen, responsive grid. Each card shows:
 
-## Sorting
+- The album cover, or a placeholder when the album has no files.
+- The album name, linking to the album page.
+- The number of files in the album.
+- **Share** and **Like** buttons, shown when [social share](../settings/theme.md#enable-social-share) and [likes](../settings/website.md#likes) are enabled.
+
+💡 As an administrator you see the real cover of password-protected albums. Other users see a lock icon until they enter the password.
 
 Use the sort menu next to the **Albums** heading to change the order of the listing.
 
@@ -18,36 +23,52 @@ Use the sort menu next to the **Albums** heading to change the order of the list
 | Oldest      | Albums ordered from oldest to newest           |
 | Most viewed | Albums ordered by total view count             |
 | Most liked  | Albums ordered by total like count             |
-| A-Z         | Albums ordered alphabetically by name          |
+| AZ          | Albums ordered alphabetically by name          |
 
-## Per-album controls
+💡 **Most liked** is only available when [likes](../settings/website.md#likes) are enabled.
 
-Each album card exposes the following controls on hover:
+## Album controls
 
-| Control | Description                                                            |
-| ------- | ---------------------------------------------------------------------- |
-| Delete  | Removes the album and its contents permanently (confirmation required) |
-| Select  | Adds the album to the current selection for bulk actions               |
+Hover an album to reveal its controls:
 
-## Bulk selection
+| Control | Description                                              |
+| ------- | -------------------------------------------------------- |
+| Select  | Adds the album to the current selection for bulk actions |
+| Options | Opens a menu with **Delete** (confirmation required)     |
 
-Click **All** in the listing toolbar to select every visible album, or check individual items using their selection checkbox. When items are selected the toolbar shows the count and a **Clear** button. Press `Z` to deselect everything.
+## Selecting albums
+
+Check the selection box on individual albums, or click **All** in the listing toolbar to select every visible album. Click **Clear** to deselect everything.
 
 | Action          | Keyboard shortcut |
 | --------------- | ----------------- |
 | Select all      | `.`               |
 | Clear selection | `Z`               |
 
-## Actions
+## Bulk actions
 
-With one or more albums selected, the **Actions** menu becomes available. The following bulk operations are supported:
+With one or more albums selected, open the **Actions** menu to apply an operation to the whole selection.
 
-| Action | Key   | Description                                                     |
-| ------ | ----- | --------------------------------------------------------------- |
-| Delete | `Del` | Permanently removes all selected albums (confirmation required) |
+| Action | Key   | Description                                                 |
+| ------ | ----- | ----------------------------------------------------------- |
+| Delete | `Del` | Permanently removes selected albums (confirmation required) |
 
-💡 Deleting an album removes the album record and all files it contains. This action cannot be undone.
+::: warning
+Deleting an album also deletes all of its files and all of its sub-albums, including their files. This is permanent and can't be undone.
+:::
 
-## Album view
+To keep the files, move them out of the album first from the album page.
 
-Clicking an album card opens the album page, where an administrator can browse its files and use the full set of per-file controls including edit, move, flag, and delete. The album page also exposes top-level buttons to edit album details, create a sub-album, delete the album, and share it.
+## Album page
+
+Click an album to open its page. From there you can browse its files and use the per-file controls, including edit, move to album, flag, and delete.
+
+The album **Options** menu has these actions:
+
+| Action          | Description                                                        |
+| --------------- | ------------------------------------------------------------------ |
+| Edit            | Changes the name, description, privacy, and call to action buttons |
+| Sub album       | Creates a new album nested inside this one                         |
+| Upload to album | Uploads files straight into the album (only for albums you own)    |
+| Share           | Opens the share dialog (when social share is enabled)              |
+| Delete          | Deletes the album, its sub-albums, and all of their files          |

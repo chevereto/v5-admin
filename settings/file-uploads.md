@@ -37,10 +37,10 @@ Same as [enable uploads](#enable-uploads), but for guest users.
 
 Toggles the ability for guest users to create albums.
 
-| Value    | Effect                             |
-| -------- | ---------------------------------- |
-| Enabled  | Enable album creation for guests   |
-| Disabled | Disable album creation for guests  |
+| Value    | Effect                            |
+| -------- | --------------------------------- |
+| Enabled  | Enable album creation for guests  |
+| Disabled | Disable album creation for guests |
 
 ## Moderate uploads
 
@@ -106,7 +106,7 @@ Toggles if users can determine how to handle Exif data.
 Determines the maximum image size allowed.
 
 ::: warning
-This setting is capped by local `php.ini` [configuration](https://v4-docs.chevereto.com/application/stack/php.html#php-configuration).
+This setting is capped by local `php.ini` [configuration](https://v5-docs.chevereto.com/application/stack/php.html#configuration).
 :::
 
 ## Maximum upload file size (guests)

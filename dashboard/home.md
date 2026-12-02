@@ -2,7 +2,7 @@
 
 `/dashboard`
 
-The **Dashboard Homepage** provides a real-time overview of all activity and resource usage across your instance.
+The **Dashboard Homepage** provides a real-time overview of all activity and resource usage across your instance. It also shows the latest Chevereto news and information about your system.
 
 ## Chart
 
@@ -35,3 +35,11 @@ Below the chart, the dashboard displays the current cumulative totals for the in
 - **Users** — total number of registered user accounts
 - **Tags** — total number of tags in use
 - **Disk used** — total storage space consumed by all files
+
+## News
+
+Displays the latest news from Chevereto, including announcements and release notes, so you can stay up to date with new versions and changes.
+
+## System
+
+Displays information about your installation and the context where it runs, such as the Chevereto version and details of the server environment. Refer to this section when troubleshooting or when requesting support.
