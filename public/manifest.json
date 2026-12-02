@@ -1,6 +1,6 @@
 {
-    "name": "Chevereto V4",
-    "short_name": "Chevereto V4",
+    "name": "Chevereto V5 Admin",
+    "short_name": "Chevereto V5 Admin",
     "icons": [
         {
             "src": "/icons/android-chrome-192x192.png",
@@ -13,8 +13,8 @@
             "type": "image/png"
         }
     ],
-    "start_url": "/index.html",
+    "start_url": "/",
     "display": "standalone",
     "background_color": "#fff",
-    "theme_color": "#23a8e0"
+    "theme_color": "#006edb"
 }

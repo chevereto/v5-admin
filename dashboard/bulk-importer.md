@@ -28,20 +28,18 @@ Files and `.json` metadata must be in UTF-8.
 
 ### Command
 
-<code-group>
-<code-block title="Shell">
-```sh
+::: code-group
+
+```sh [Shell]
 sudo -u www-data app/bin/legacy -C bulk-importer
 ```
-</code-block>
 
-<code-block title="Docker">
-```sh
+```sh [Docker]
 docker exec -it --user www-data container_name \
     app/bin/legacy -C bulk-importer
 ```
-</code-block>
-</code-group>
+
+:::
 
 ### Cron entry
 
@@ -51,25 +49,23 @@ The importing command can be automatically scheduled by using [CRON](https://v4-
 
 You can speed up the process by running the importing in multiple threads by passing different `env` for `THREAD_ID`.
 
-<code-group>
-<code-block title="Shell">
-```sh
+::: code-group
+
+```sh [Shell]
 THREAD_ID=1 sudo -u www-data \
     app/bin/legacy -C bulk-importer
 THREAD_ID=2 sudo -u www-data \
     app/bin/legacy -C bulk-importer
 ```
-</code-block>
 
-<code-block title="Docker">
-```sh
+```sh [Docker]
 docker exec -it --user www-data THREAD_ID=1 container_name \
     app/bin/legacy -C bulk-importer
 docker exec -it --user www-data THREAD_ID=2 container_name \
     app/bin/legacy -C bulk-importer
 ```
-</code-block>
-</code-group>
+
+:::
 
 ### File locking
 
