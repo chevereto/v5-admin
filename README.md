@@ -34,10 +34,10 @@ features:
     link: /settings/api
     linkText: Settings
   - icon: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>'
-    title: Upload storage
+    title: Storage providers
     details: Store uploads on Amazon S3, Backblaze B2, SFTP and other external storage providers.
-    link: /settings/upload-storage
-    linkText: Upload storage
+    link: /integrations/storage-providers
+    linkText: Storage providers
   - icon: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" x2="3" y1="12" y2="12"/></svg>'
     title: Login providers
     details: Let users sign in or register with Google, GitHub, Apple and other providers.
@@ -49,6 +49,49 @@ features:
     link: /dashboard/bulk-importer
     linkText: Bulk importer
 ---
+
+<section class="home-guides">
+<div class="home-guides-intro">
+<p class="home-guides-eyebrow">Reference</p>
+<p class="home-guides-heading">Integrations</p>
+<p class="home-guides-lead">Connect your website to external services for email delivery, bot protection, comments and spam prevention.</p>
+<p class="home-guides-lead">Need something tailored? We build custom features, integrations and themes, and we can take care of your installation for you.</p>
+<div class="home-guides-actions">
+<a class="home-guides-btn home-guides-btn--brand" href="https://chevereto.com/contact">Get customizations</a>
+<a class="home-guides-btn" href="https://chevereto.com/panel/support">Extra support</a>
+</div>
+</div>
+<div class="home-guides-list">
+<a class="home-guide" href="/integrations/email-providers">
+<span class="home-guide-text">
+<span class="home-guide-title">Email providers</span>
+<span class="home-guide-details">Deliver emails with SMTP or the HTTP API of Amazon SES, Brevo, Mailgun and more.</span>
+</span>
+<svg class="home-guide-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+</a>
+<a class="home-guide" href="/integrations/captcha-providers">
+<span class="home-guide-text">
+<span class="home-guide-title">CAPTCHA providers</span>
+<span class="home-guide-details">Stop bots with reCAPTCHA, hCaptcha or Cloudflare Turnstile.</span>
+</span>
+<svg class="home-guide-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+</a>
+<a class="home-guide" href="/integrations/comments">
+<span class="home-guide-text">
+<span class="home-guide-title">Comments</span>
+<span class="home-guide-details">Add a comment section to file pages with Disqus or any embeddable service.</span>
+</span>
+<svg class="home-guide-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+</a>
+<a class="home-guide" href="/integrations/akismet">
+<span class="home-guide-text">
+<span class="home-guide-title">Spam and abuse</span>
+<span class="home-guide-details">Block spam and harmful content with Akismet, StopForumSpam and Project Arachnid.</span>
+</span>
+<svg class="home-guide-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+</a>
+</div>
+</section>
 
 <div class="home-cards">
 <div class="home-card">
