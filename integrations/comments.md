@@ -39,6 +39,7 @@ Use this option for any other comment service, or for your own code. Paste the e
 
 The code is printed in the file view page. You can use these placeholders, which Chevereto replaces for each page:
 
+::: v-pre
 | Placeholder           | Replaced with                             |
 | --------------------- | ----------------------------------------- |
 | `{{ PAGE_URL }}`      | URL of the file view page                 |
@@ -47,3 +48,4 @@ The code is printed in the file view page. You can use these placeholders, which
 | `{{ LANGUAGE_CODE }}` | Language of the visitor, for example `en` |
 
 Use `{{ PAGE_URL }}` and `{{ PAGE_ID }}` so each file gets its own comment thread.
+:::

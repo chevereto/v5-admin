@@ -6,6 +6,10 @@ Chevereto supports a wide range of storage providers for both [Upload storage](.
 Check [Upload storage settings](../settings/upload-storage.md) and [Site storage settings](../settings/site-storage.md) for the values each provider requires.
 :::
 
+::: warning Chevereto Cloud
+Chevereto Cloud doesn't support the [Local](#local), [FTP](#ftp) and [SFTP](#sftp) storage providers.
+:::
+
 ::: danger Disable lifecycle policies
 Some cloud storage providers offer a "lifecycle" feature that retains copies of all file states (modified, deleted, etc.). This can significantly increase your storage costs.
 
@@ -70,6 +74,8 @@ The Backblaze B2 API uploads images to [Backblaze's cloud storage](https://www.b
 
 The FTP API uploads images to any server implementing the [File Transfer Protocol](https://en.wikipedia.org/wiki/File_Transfer_Protocol).
 
+> Not available on Chevereto Cloud.
+
 ## Google Cloud
 
 The Google Cloud API uploads images to a Google Cloud Storage bucket. A [Google Cloud](https://cloud.google.com/) service account with [Cloud Storage enabled](https://cloud.google.com/storage/docs/signup) is required.
@@ -90,6 +96,8 @@ The Google Cloud API uploads images to a Google Cloud Storage bucket. A [Google 
 ## Local
 
 The [Local API](../settings/upload-storage.md#local) uploads images to any filesystem path on the server.
+
+> Not available on Chevereto Cloud.
 
 ## Microsoft Azure
 
@@ -144,3 +152,5 @@ The S3 Compatible API uploads images to any server implementing the Amazon S3 st
 ## SFTP
 
 The SFTP API uploads images to any server implementing the [SSH File Transfer Protocol](https://en.wikipedia.org/wiki/SSH_File_Transfer_Protocol).
+
+> Not available on Chevereto Cloud.

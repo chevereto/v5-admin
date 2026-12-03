@@ -26,7 +26,7 @@ Access to Project Arachnid Shield is granted on request.
 
 ## Provide API credentials
 
-Go to [Settings > External services](../settings/external-services.md#project-arachnid-shield):
+Go to [Settings > External services](../settings/external-services.md#project-arachnid):
 
 1. Set **Project Arachnid Shield** to **Enabled**
 2. Enter the **Arachnid API username** and **Arachnid API password**, and save

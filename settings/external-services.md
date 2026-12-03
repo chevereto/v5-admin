@@ -2,30 +2,48 @@
 
 `/dashboard/settings/external-services`
 
+Connect your website to third-party services for comments, analytics, spam protection, CAPTCHA and CSAM detection.
+
+::: tip Pro feature
+External services are available in Chevereto Pro.
+:::
+
+Each service can be turned off for the whole installation with an [environment variable](https://v5-docs.chevereto.com/application/configuration/environment.html#toggles). When a toggle is set to `0`, the service stays disabled, whatever is set here.
+
+| Service               | Environment variable                       | Default |
+| --------------------- | ------------------------------------------ | ------- |
+| All external services | `CHEVERETO_ENABLE_EXTERNAL_SERVICES`       | `1`     |
+| Akismet               | `CHEVERETO_ENABLE_SERVICE_AKISMET`         | `1`     |
+| StopForumSpam         | `CHEVERETO_ENABLE_SERVICE_STOPFORUMSPAM`   | `1`     |
+| CAPTCHA               | `CHEVERETO_ENABLE_CAPTCHA`                 | `1`     |
+| Project Arachnid      | `CHEVERETO_ENABLE_SERVICE_PROJECTARACHNID` | `1`     |
+
 ## Comments API
 
-Determines the comment API to use. See [Comments](../integrations/comments.md) for how to set up each option.
+Determines the comment service used on the file view page. When the service returns any code, the file view shows a **Comments** tab. See [Comments](../integrations/comments.md) for how to set up each option.
 
-| Value           | Effect                                            |
-| --------------- | ------------------------------------------------- |
-| Disqus          | Use [Disqus](https://disqus.com/) comment service |
-| JavaScript/HTML | Use any HTML comment provider                     |
+| Value           | Effect                                                        |
+| --------------- | ------------------------------------------------------------- |
+| Disqus          | Use the built-in [Disqus](https://disqus.com/) embed          |
+| JavaScript/HTML | Use the code from [Comment code](#comment-code) (**default**) |
 
 ## Disqus shortname
 
-*Applies only if `Comments API` is set to `Disqus`.
+*Applies only if **Comments API** is set to **Disqus**.
 
-Determines the Disqus shortname.
+Determines your Disqus shortname, the `shortname` part of `shortname.disqus.com`.
 
-| Type   | Value            |
-| ------ | ---------------- |
-| String | Disqus shortname |
+| Type   | Example       |
+| ------ | ------------- |
+| String | `yourwebsite` |
 
 ## Disqus secret key
 
-*Applies only if `Comments API` is set to `Disqus`.
+*Applies only if **Comments API** is set to **Disqus**.
 
-Determines the Disqus secret key.
+Determines the secret key of your Disqus API application, used for [single sign-on](../integrations/comments.md#single-sign-on) (SSO).
+
+SSO lets users who are logged in to your website comment with their Chevereto account. It is used only when both the secret key and the [public key](#disqus-public-key) are set. Leave both empty to use regular Disqus accounts.
 
 | Type   | Value             |
 | ------ | ----------------- |
@@ -33,9 +51,9 @@ Determines the Disqus secret key.
 
 ## Disqus public key
 
-*Applies only if `Comments API` is set to `Disqus`.
+*Applies only if **Comments API** is set to **Disqus**.
 
-Determines the Disqus public key.
+Determines the public key of your Disqus API application, used for [single sign-on](../integrations/comments.md#single-sign-on) together with the [secret key](#disqus-secret-key).
 
 | Type   | Value             |
 | ------ | ----------------- |
@@ -43,9 +61,20 @@ Determines the Disqus public key.
 
 ## Comment code
 
-*Applies only when `Comments API` is set to `JavaScript/HTML`
+*Applies only if **Comments API** is set to **JavaScript/HTML**.
 
-Determines the HTML comment code, which will get added to image view.
+Determines the HTML code of the comment service, added to the file view page. Paste the embed code your comment provider gives you. Leave it empty to hide the **Comments** tab.
+
+You can use these placeholders, which are replaced with the values of the file being viewed:
+
+::: v-pre
+| Placeholder           | Replaced with                           |
+| --------------------- | --------------------------------------- |
+| `{{ PAGE_URL }}`      | The file's short URL                    |
+| `{{ PAGE_ID }}`       | A unique identifier, like `image:abc12` |
+| `{{ PAGE_TITLE }}`    | The file's title                        |
+| `{{ LANGUAGE_CODE }}` | The visitor's language code, like `en`  |
+:::
 
 | Type   | Value |
 | ------ | ----- |
@@ -53,118 +82,136 @@ Determines the HTML comment code, which will get added to image view.
 
 ## Analytics code
 
-Determines the analytics HTML code that will track stats for your website. This is where you can place the tracking code provided by Google Analytics, Heap, Yandex.Metrica, [Matomo](https://matomo.org/), Mixpanel, etc.
+Determines the analytics HTML code that tracks visits to your website. Paste the tracking code provided by services like Google Analytics, [Matomo](https://matomo.org/), [Plausible](https://plausible.io/), Heap, Yandex.Metrica or Mixpanel.
 
-Code you enter in this section will be printed in all views.
+The code is added at the end of the page, before the closing `</body>` tag, on every page of your website.
 
-| Type   | Description |
-| ------ | ----------- |
-| String | HTML        |
+| Type   | Value |
+| ------ | ----- |
+| String | HTML  |
+
+::: warning
+The analytics code loads for every visitor, regardless of the [cookie notice](./cookie-compliance.md). If you need visitors to opt in before tracking starts, use a consent management platform.
+:::
 
 ## Akismet spam protection
 
-Toggles usage of [Akismet](https://akismet.com/) service. See [Akismet](../integrations/akismet.md) for what is checked and how to get an API key.
+Toggles the use of [Akismet](https://akismet.com/) to block spam in user generated content. See [Akismet](../integrations/akismet.md) for what is checked and how to get an API key.
 
-| Value    | Effect          |
-| -------- | --------------- |
-| Enabled  | Enable Akismet  |
-| Disabled | Disable Akismet |
+| Value    | Effect                        |
+| -------- | ----------------------------- |
+| Enabled  | Enable Akismet                |
+| Disabled | Disable Akismet (**default**) |
 
 ## Akismet API key
 
-*Applies only if `Akismet spam protection` is `Enabled`.
+*Applies only if **Akismet spam protection** is **Enabled**.
 
-| Type   | Description     |
+Determines the Akismet API key. The key is verified with Akismet when you save: an invalid key shows `Invalid key` and the changes aren't saved.
+
+| Type   | Value           |
 | ------ | --------------- |
 | String | Akismet API key |
 
 ## StopForumSpam spam protection
 
-Toggles usage of [Stop Forum Spam](https://stopforumspam.com/) service. See [StopForumSpam](../integrations/stopforumspam.md) for what is checked.
+Toggles the use of [StopForumSpam](https://stopforumspam.com/) to block known spammers on user signup. It needs no API key. See [StopForumSpam](../integrations/stopforumspam.md) for what is checked.
 
-| Value    | Effect                  |
-| -------- | ----------------------- |
-| Enabled  | Enable Stop Forum Spam  |
-| Disabled | Disable Stop Forum Spam |
+| Value    | Effect                              |
+| -------- | ----------------------------------- |
+| Enabled  | Enable StopForumSpam                |
+| Disabled | Disable StopForumSpam (**default**) |
 
 ## CAPTCHA
 
-Toggles usage of [CAPTCHA](https://en.wikipedia.org/wiki/CAPTCHA).
+Toggles the use of [CAPTCHA](https://en.wikipedia.org/wiki/CAPTCHA) on forms like login, signup and contact. See [Where CAPTCHA is used](../integrations/captcha-providers.md#where-captcha-is-used) for the full list.
 
-| Value    | Effect          |
-| -------- | --------------- |
-| Enabled  | Enable CAPTCHA  |
-| Disabled | Disable CAPTCHA |
+| Value    | Effect                        |
+| -------- | ----------------------------- |
+| Enabled  | Enable CAPTCHA                |
+| Disabled | Disable CAPTCHA (**default**) |
 
 ## CAPTCHA API
 
-*Applies only if `CAPTCHA` is set to `Enabled`.
+*Applies only if **CAPTCHA** is **Enabled**.
 
-Determines the CAPTCHA API. See [CAPTCHA providers](../integrations/captcha-providers.md) for how to get the keys for each provider.
+Determines the CAPTCHA provider. See [CAPTCHA providers](../integrations/captcha-providers.md) for how to get the keys for each provider.
 
-| Value                | Effect                   |
-| -------------------- | ------------------------ |
-| reCAPTCHA v2         | Use reCAPTCHA v2         |
-| reCAPTCHA v3         | Use reCAPTCHA v3         |
-| hCaptcha             | Use hCaptcha             |
-| Cloudflare Turnstile | Use Cloudflare Turnstile |
+| Value                | Effect                     |
+| -------------------- | -------------------------- |
+| reCAPTCHA V2         | Use Google reCAPTCHA v2    |
+| reCAPTCHA V3         | Use Google reCAPTCHA v3    |
+| hCaptcha             | Use hCaptcha (**default**) |
+| Cloudflare Turnstile | Use Cloudflare Turnstile   |
 
 ## CAPTCHA site key
 
-*Applies only if `CAPTCHA` is set to `Enabled`.
+*Applies only if **CAPTCHA** is **Enabled**.
 
-Determines the CAPTCHA site key.
+Determines the public site key given by your CAPTCHA provider. Required when CAPTCHA is enabled.
 
-| Type   | Values           |
+| Type   | Value            |
 | ------ | ---------------- |
 | String | CAPTCHA site key |
 
 ## CAPTCHA secret key
 
-*Applies only if `CAPTCHA` is set to `Enabled`.
+*Applies only if **CAPTCHA** is **Enabled**.
 
-Determines the CAPTCHA secret key.
+Determines the secret key given by your CAPTCHA provider. Required when CAPTCHA is enabled.
 
-| Type   | Values             |
+| Type   | Value              |
 | ------ | ------------------ |
 | String | CAPTCHA secret key |
 
+::: warning
+Site key and secret key must belong to the provider selected in **CAPTCHA API**. Keys from another provider, or from another reCAPTCHA version, make the CAPTCHA fail and can lock users out of login.
+:::
+
 ## CAPTCHA threshold
 
-*Applies only if `CAPTCHA` is set to `Enabled`.
+*Applies only if **CAPTCHA** is **Enabled**.
 
-Determines the CAPTCHA threshold. This is how many failed attempts are accepted before asking for CAPTCHA.
+Determines how many failed attempts a visitor can make in a day before CAPTCHA is shown. Failed attempts include wrong logins and rejected signups. Logged-in users aren't asked for CAPTCHA once they reach the threshold.
 
-| Value | Effect                                    |
-| ----- | ----------------------------------------- |
-| 0     | Always display CAPTCHA                    |
-| n     | Display CAPTCHA after (n) failed attempts |
+| Value | Effect                                          |
+| ----- | ----------------------------------------------- |
+| 0     | Always show CAPTCHA                             |
+| n     | Show CAPTCHA after `n` failed attempts in a day |
+
+The default is `5`.
 
 ## Force CAPTCHA on contact page
 
-*Applies only if  CAPTCHA` is set to `Enabled`.
+*Applies only if **CAPTCHA** is **Enabled**.
 
-Toggle showing (forced) CAPTCHA on contact page.
+Toggles always showing CAPTCHA on the contact page, whatever the [CAPTCHA threshold](#captcha-threshold).
+
+| Value    | Effect                                                   |
+| -------- | -------------------------------------------------------- |
+| Enabled  | Always show CAPTCHA on the contact page (**default**)    |
+| Disabled | Show CAPTCHA on the contact page only past the threshold |
+
+## Project Arachnid
+
+Toggles the use of [Project Arachnid Shield](https://projectarachnid.ca/shield) to combat child sexual abuse material (CSAM). Uploaded images are checked against known CSAM before they are stored, and matches are rejected. Videos aren't checked. See [Project Arachnid](../integrations/project-arachnid.md) for how it works and how to get API access.
 
 | Value    | Effect                                 |
 | -------- | -------------------------------------- |
-| Enabled  | Enable forced CAPTCHA on contact page  |
-| Disabled | Disable forced CAPTCHA on contact page |
+| Enabled  | Enable Project Arachnid                |
+| Disabled | Disable Project Arachnid (**default**) |
 
-## Project Arachnid Shield
+When you save with this option enabled, Chevereto sends a test request with the API credentials and shows the error returned if they don't work.
 
-Toggles usage of [Project Arachnid Shield](https://projectarachnid.ca/shield) service. See [Project Arachnid](../integrations/project-arachnid.md) for how it works and how to get API access.
-
-| Value    | Effect                          |
-| -------- | ------------------------------- |
-| Enabled  | Enable Project Arachnid Shield  |
-| Disabled | Disable Project Arachnid Shield |
+::: warning
+While enabled, uploads fail if the Project Arachnid service can't be reached or returns an error.
+:::
 
 ## Arachnid API username
 
-*Applies only if `Project Arachnid Shield` is `Enabled`.
+*Applies only if **Project Arachnid** is **Enabled**.
 
-Determines the Project Arachnid API username.
+Determines the Project Arachnid Shield API username.
 
 | Type   | Value                         |
 | ------ | ----------------------------- |
@@ -172,64 +219,20 @@ Determines the Project Arachnid API username.
 
 ## Arachnid API password
 
-*Applies only if `Project Arachnid Shield` is `Enabled`.
+*Applies only if **Project Arachnid** is **Enabled**.
 
-Determines the Project Arachnid API password.
+Determines the Project Arachnid Shield API password.
 
 | Type   | Value                         |
 | ------ | ----------------------------- |
 | String | Project Arachnid API password |
 
-## ModerateContent
+## X account
 
-Toggles usage of [ModerateContent](https://www.moderatecontent.com/) service.
+Determines your website's [X](https://x.com/) (formerly Twitter) username, without the `@`.
 
-| Value    | Effect                  |
-| -------- | ----------------------- |
-| Enabled  | Enable ModerateContent  |
-| Disabled | Disable ModerateContent |
+It is added to the `twitter:site` meta tag of your pages and to the links for sharing on X, so shared posts credit your account.
 
-## ModerateContent API Key
-
-*Applies only if `ModerateContent` is `Enabled`.
-
-Determines the ModerateContent API key.
-
-| Type   | Value                   |
-| ------ | ----------------------- |
-| String | ModerateContent API key |
-
-## Automatic approve
-
-*Applies only if `ModerateContent` is `Enabled`.
-
-Toggles automatic approve for content approved by ModerateContent.
-
-| Value    | Effect                                    |
-| -------- | ----------------------------------------- |
-| Enabled  | Enable ModerateContent automatic approve  |
-| Disabled | Disable ModerateContent automatic approve |
-
-## Block content
-
-*Applies only if `ModerateContent` is `Enabled`.
-
-Determines which content will be blocked by ModerateContent.
-
-| Value          | Effect                       |
-| -------------- | ---------------------------- |
-| Disabled       | Don't block any content      |
-| Adult          | Block adult content          |
-| Teen and adult | Block adult and teen content |
-
-## Flag NSFW
-
-*Applies only if `ModerateContent` is `Enabled`.
-
-Determines which content will get NSFW flagged by ModerateContent.
-
-| Value          | Effect                      |
-| -------------- | --------------------------- |
-| Disabled       | Don't flag any content      |
-| Adult          | Flag adult as NSFW          |
-| Teen and adult | Flag adult and teen as NSFW |
+| Type   | Example       |
+| ------ | ------------- |
+| String | `yourwebsite` |

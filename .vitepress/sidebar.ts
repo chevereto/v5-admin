@@ -36,23 +36,23 @@ export const structure: Record<string, Record<string, string>> = {
     'albums.md': 'Albums',
     'users.md': 'Users',
     'bulk-importer.md': 'Bulk importer',
+    'settings.md': 'Settings',
   },
   settings: {
     'api.md': 'API',
     'banners.md': 'Banners',
     'categories.md': 'Categories',
     'consent-screen.md': 'Consent screen',
-    'content.md': 'Content settings',
+    'content.md': 'Content',
     'cookie-compliance.md': 'Cookie compliance',
     'email.md': 'Email',
     'external-services.md': 'External services',
     'file-uploads.md': 'File uploads',
     'flood-protection.md': 'Flood protection',
-    'guest-api.md': 'Guest API',
     'homepage.md': 'Homepage',
     'ip-bans.md': 'IP Bans',
     'languages.md': 'Languages',
-    'listings.md': 'Listing settings',
+    'listings.md': 'Listings',
     'login-providers.md': 'Login Providers',
     'logo.md': 'Logo',
     'pages.md': 'Pages',
@@ -72,6 +72,7 @@ export const structure: Record<string, Record<string, string>> = {
     'storage-providers.md': 'Storage providers',
     'login-providers.md': 'Login providers',
     'captcha-providers.md': 'CAPTCHA providers',
+    'email-providers.md': 'Email providers',
     'comments.md': 'Comments',
     'akismet.md': 'Akismet',
     'stopforumspam.md': 'StopForumSpam',
@@ -134,7 +135,10 @@ function firstLink(list: DefaultTheme.SidebarItem[]): string | undefined {
 const sections = entries('').filter((e) => e.endsWith('/')).map((e) => e.slice(0, -1))
 
 export const sidebar: DefaultTheme.SidebarMulti = Object.fromEntries(
-  sections.map((section) => [`/${section}/`, items(section)]),
+  sections.map((section) => [
+    `/${section}/`,
+    [{ text: structure[''][`${section}/`] ?? section, items: items(section) }],
+  ]),
 )
 
 export const nav: DefaultTheme.NavItem[] = navSections

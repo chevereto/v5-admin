@@ -2,11 +2,15 @@
 
 `/dashboard/settings/email`
 
-💡 Test email delivery results at [tools](./tools.md#send-test-email).
+Configure how your website sends emails, such as account activation, password reset, email address confirmation, notifications and contact form messages.
+
+::: tip TIP
+After saving changes, use [Send test email](./tools.md#send-test-email) to confirm emails are delivered. Send it to a service like [mail-tester](https://www.mail-tester.com) to check whether your emails are likely to land in spam.
+:::
 
 ## From name
 
-Determines the `from` name used when sending transactional emails.
+Determines the sender name shown on emails sent to users.
 
 | Type   | Default     |
 | ------ | ----------- |
@@ -14,68 +18,57 @@ Determines the `from` name used when sending transactional emails.
 
 ## From email address
 
-Determines the `email` used when sending transactional emails.
+Determines the sender email address for emails sent to users.
 
-It is recommended to use a "no-reply" address.
+Use a "no-reply" address on a domain verified with your [email provider](../integrations/email-providers.md#before-you-start).
 
-| Type   | Example                  |
-| ------ | ------------------------ |
-| String | `no-reply@chevereto.com` |
+| Type   | Default                   | Example                    |
+| ------ | ------------------------- | -------------------------- |
+| String | `from@chevereto.internal` | `no-reply@yourwebsite.com` |
+
+::: warning
+The dashboard shows a notice until you change the default `@chevereto.internal` address. Addresses ending in `@chevereto.com` can't be used: Chevereto refuses to send email from them.
+:::
 
 ## Incoming email address
 
-Determines the `email` inbox.
+Determines the address where your website sends emails meant for you, the administrator.
 
-Contact form and system notifications will send emails to this address.
+These include contact form messages, system notifications, new user signup notifications and [flood protection](./flood-protection.md) reports.
 
-| Type   | Example               |
-| ------ | --------------------- |
-| String | `inbox@chevereto.com` |
+| Type   | Default                       | Example                 |
+| ------ | ----------------------------- | ----------------------- |
+| String | `incoming@chevereto.internal` | `inbox@yourwebsite.com` |
 
-## Email mode
-
-Determines the email mode to use.
-
-::: warning
-The setting `PHP mail() func.` should only be used at development environment and for reliability you should always use SMTP.
+::: tip
+Use an inbox you check regularly. The dashboard shows a notice until you change the default `@chevereto.internal` address.
 :::
 
-| Value            | Effect                                                                                                        |
-| ---------------- | ------------------------------------------------------------------------------------------------------------- |
-| SMTP             | Send email using [Simple Mail Transfer Protocol](https://en.wikipedia.org/wiki/Simple_Mail_Transfer_Protocol) |
-| PHP mail() func. | Send email using PHP [mail function](https://www.php.net/manual/en/function.mail.php)                         |
+## Email API
 
-## SMTP server and port
+Determines the provider used to send emails. The fields shown below it depend on the selected provider.
 
-Determines SMTP server and its port.
+See [Email providers](../integrations/email-providers.md) for the full list of supported providers, the fields each one requires and how to set them up.
 
-| Type    | Values                  |
-| ------- | ----------------------- |
-| String  | SMTP hostname           |
-| Integer | Ports: 25, 80, 465, 587 |
+| Value         | Effect                                                                                     |
+| ------------- | ------------------------------------------------------------------------------------------ |
+| SMTP          | Send email using an SMTP server. See [SMTP setup](../integrations/email-providers.md#smtp) |
+| PHP mail()    | Send email using the server's local mail program                                           |
+| Provider name | Send email using the provider's HTTP API                                                   |
+| Null (dev)    | Discard all email. See [Null (dev)](../integrations/email-providers.md#null-dev)           |
 
-## SMTP username
+Not every option is offered in every installation. `PHP mail()` isn't available in Docker installations, neither SMTP nor `PHP mail()` is available in Chevereto Cloud, and `Null (dev)` is only available when `CHEVERETO_ENVIRONMENT` is `dev`. See [Availability](../integrations/email-providers.md#availability).
 
-Determines SMTP username.
+::: warning
+`PHP mail()` should only be used in development. For reliable delivery use SMTP or an API provider.
+:::
 
-| Type   | Values        |
-| ------ | ------------- |
-| String | SMTP username |
+When you save, Chevereto checks the provider settings and shows the result above the provider fields. For SMTP it connects to the server and reports `Connected successfully` or the error returned by the server. For API providers it confirms that the settings are complete, without sending anything: use [Send test email](./tools.md#send-test-email) to confirm delivery.
 
-## SMTP password
+### Without an email provider
 
-Determines SMTP password.
+When no email provider is selected:
 
-| Type   | Values        |
-| ------ | ------------- |
-| String | SMTP password |
-
-## SMTP security
-
-Determines SMTP security.
-
-| Value     | Effect                                                                                 |
-| --------- | -------------------------------------------------------------------------------------- |
-| TLS       | Use [Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) |
-| SSL       | Use Secure Sockets Layer                                                               |
-| Unsecured | Don't secure emails                                                                    |
+- The dashboard shows a notice that no email provider is configured.
+- Users can't request a password reset or a new activation email.
+- These [user settings](./users.md) are turned off and can't be enabled: **Notify on user signup**, **Require email confirmation** and **Require email for social signup**.

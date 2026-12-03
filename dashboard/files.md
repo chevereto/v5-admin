@@ -84,7 +84,7 @@ Flag a single file from its hover controls, or many files at once from the **Act
 | Safe   | Clears the NSFW flag; the file appears normally in listings     |
 | Unsafe | Marks the file as NSFW; its visibility follows content settings |
 
-💡 How NSFW content is shown in listings is controlled by [Content settings](../settings/content.md).
+💡 How NSFW content is shown in listings is controlled by [content settings](../settings/content.md).
 
 ### Approving uploads
 
