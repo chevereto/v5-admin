@@ -91,6 +91,25 @@ export default defineConfig({
         ],
       },
       {
+        text: 'Resources',
+        items: [
+          {
+            text: 'Manuals',
+            items: [
+              { text: 'User manual', link: 'https://v5-user.chevereto.com/' },
+            ],
+          },
+          {
+            text: 'Chevereto',
+            items: [
+              { text: 'Website', link: 'https://chevereto.com' },
+              { text: 'Community', link: 'https://chevereto.com/community/' },
+              { text: 'Discord', link: 'https://chevereto.com/go/discord' },
+            ],
+          },
+        ],
+      },
+      {
         text: 'V5',
         items: [{ text: 'V4 admin manual', link: 'https://v4-admin.chevereto.com/' }],
       },
