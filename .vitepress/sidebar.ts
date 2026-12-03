@@ -80,8 +80,11 @@ export const structure: Record<string, Record<string, string>> = {
   },
 }
 
-/** Top-level sections that get a nav entry. */
-export const navSections = ['account', 'dashboard', 'settings', 'integrations']
+/** Nav dropdowns and the top-level sections each one holds, in order. */
+export const navGroups: Record<string, string[]> = {
+  Guide: ['account', 'dashboard'],
+  Reference: ['settings', 'integrations'],
+}
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const ignored = new Set(['node_modules', 'public', 'src'])
@@ -141,10 +144,15 @@ export const sidebar: DefaultTheme.SidebarMulti = Object.fromEntries(
   ]),
 )
 
-export const nav: DefaultTheme.NavItem[] = navSections
-  .filter((s) => sections.includes(s))
-  .map((s) => ({
-    text: structure[''][`${s}/`] ?? s,
-    link: firstLink(sidebar[`/${s}/`] as DefaultTheme.SidebarItem[]) ?? `/${s}/`,
-    activeMatch: `^/${s}/`,
+export const nav: DefaultTheme.NavItem[] = Object.entries(navGroups)
+  .map(([text, group]) => ({ text, group: group.filter((s) => sections.includes(s)) }))
+  .filter(({ group }) => group.length > 0)
+  .map(({ text, group }) => ({
+    text,
+    activeMatch: `^/(${group.join('|')})/`,
+    items: group.map((s) => ({
+      text: structure[''][`${s}/`] ?? s,
+      link: firstLink(sidebar[`/${s}/`] as DefaultTheme.SidebarItem[]) ?? `/${s}/`,
+      activeMatch: `^/${s}/`,
+    })),
   }))
