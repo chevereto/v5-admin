@@ -1,7 +1,13 @@
 import { defineConfig } from 'vitepress'
 import { nav, sidebar } from './sidebar'
+import { OG_HEIGHT, OG_WIDTH, ogImagePath, writeOgImages, type OgPage } from './og'
 
 const SITE_URL = 'https://v5-admin.chevereto.com'
+const SITE_TITLE = 'Chevereto V5 Admin'
+const SITE_DESCRIPTION = 'Chevereto V5 Admin Manual'
+
+// Pages seen by transformHead during the build; their social cards are rendered in buildEnd.
+const ogPages = new Map<string, OgPage>()
 
 // Pages that were renamed (was .vuepress/enhanceApp-project.js).
 const legacyRedirects: Record<string, string> = {
@@ -13,18 +19,48 @@ const legacyRedirects: Record<string, string> = {
 }
 
 export default defineConfig({
-  title: 'Chevereto V5 Admin',
-  description: 'Chevereto V5 Admin Manual',
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
   lang: 'en-US',
 
   // Serve and link pages without the `.html` suffix (GitHub Pages resolves `/foo` to `foo.html`).
   cleanUrls: true,
 
-  // Point search engines at the clean URL of every page.
+  // Canonical URL plus Open Graph / Twitter card tags for every page.
   transformHead: ({ pageData }) => {
     const path = pageData.relativePath.replace(/(^|\/)index\.md$/, '$1').replace(/\.md$/, '')
-    return [['link', { rel: 'canonical', href: `${SITE_URL}/${path}` }]]
+    const url = `${SITE_URL}/${path}`
+    if (pageData.isNotFound) return [['link', { rel: 'canonical', href: url }]]
+    const hero = pageData.frontmatter.hero
+    const strip = (html?: string) => html?.replace(/<[^>]+>/g, '').trim()
+    // The home page has no H1: use its hero text instead.
+    const title = (hero && strip(hero.text)) || pageData.title || SITE_TITLE
+    const description = pageData.description || (hero && strip(hero.tagline)) || ''
+    const image = `${SITE_URL}/${ogImagePath(path)}`
+    const fullTitle = path === '' ? SITE_TITLE : `${title} | ${SITE_TITLE}`
+
+    ogPages.set(path, { path, title, description })
+
+    return [
+      ['link', { rel: 'canonical', href: url }],
+      ['meta', { property: 'og:type', content: 'website' }],
+      ['meta', { property: 'og:site_name', content: SITE_TITLE }],
+      ['meta', { property: 'og:url', content: url }],
+      ['meta', { property: 'og:title', content: fullTitle }],
+      ['meta', { property: 'og:description', content: description || SITE_DESCRIPTION }],
+      ['meta', { property: 'og:image', content: image }],
+      ['meta', { property: 'og:image:width', content: String(OG_WIDTH) }],
+      ['meta', { property: 'og:image:height', content: String(OG_HEIGHT) }],
+      ['meta', { property: 'og:image:alt', content: fullTitle }],
+      ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
+      ['meta', { name: 'twitter:site', content: '@chevereto' }],
+      ['meta', { name: 'twitter:title', content: fullTitle }],
+      ['meta', { name: 'twitter:description', content: description || SITE_DESCRIPTION }],
+      ['meta', { name: 'twitter:image', content: image }],
+    ]
   },
+
+  buildEnd: ({ outDir }) => writeOgImages(ogPages.values(), outDir),
 
   // Content lives at the repo root; keep repo-only files out of the site.
   srcExclude: ['LICENSE', '**/node_modules/**'],
@@ -56,7 +92,8 @@ export default defineConfig({
   lastUpdated: true,
 
   head: [
-    ['link', { rel: 'icon', href: '/logo.png' }],
+    ['link', { rel: 'icon', type: 'image/png', sizes: '32x32', href: '/favicon-32x32.png' }],
+    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }],
     ['link', { rel: 'apple-touch-icon', href: '/logo.png' }],
     ['link', { rel: 'manifest', href: '/manifest.json' }],
     ['meta', { name: 'theme-color', content: '#006edb' }],
