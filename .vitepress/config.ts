@@ -4,7 +4,7 @@ import { defineConfig } from 'vitepress'
 import menu from './menu'
 import { buildNavigation } from './navigation'
 import { OG_HEIGHT, OG_WIDTH, ogImagePath, writeOgImages, type OgPage } from './og'
-import { GA_ID, GH_REPO, SITE_DESCRIPTION, SITE_TITLE, SITE_URL, TWITTER_SITE } from './site'
+import { GA_ID, GH_REPO, SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from './site'
 
 // Pages seen by transformHead during the build; their social cards are rendered in buildEnd.
 const ogPages = new Map<string, OgPage>()
@@ -58,7 +58,7 @@ export default defineConfig({
       ['meta', { property: 'og:image:height', content: String(OG_HEIGHT) }],
       ['meta', { property: 'og:image:alt', content: fullTitle }],
       ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
-      ['meta', { name: 'twitter:site', content: TWITTER_SITE }],
+      ['meta', { name: 'twitter:site', content: '@chevereto' }],
       ['meta', { name: 'twitter:title', content: fullTitle }],
       ['meta', { name: 'twitter:description', content: description || SITE_DESCRIPTION }],
       ['meta', { name: 'twitter:image', content: image }],
