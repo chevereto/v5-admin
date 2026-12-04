@@ -19,12 +19,12 @@ Files are displayed as a full-screen, responsive image grid. Use the sort menu n
 
 Click **Slideshow** next to the sort menu to play the current listing full-screen, starting from the first file in the current sort order. Images advance automatically; videos play to the end before moving on. When it reaches the end of the loaded files, the slideshow loads more files and continues into the next page.
 
-| Control        | Keyboard | Description                                        |
-| -------------- | -------- | -------------------------------------------------- |
-| Previous, Next | `←` `→`  | Moves to the previous or next file                 |
-| Play / Pause   | `Space`  | Pauses or resumes automatic advance                |
-| Mute / Unmute  | `M`      | Toggles video sound (muted by default, remembered) |
-| Close          | `Esc`    | Exits the slideshow and returns to the grid        |
+| Control        | Keyboard                  | Description                                        |
+| -------------- | ------------------------- | -------------------------------------------------- |
+| Previous, Next | <kbd>←</kbd> <kbd>→</kbd> | Moves to the previous or next file                 |
+| Play / Pause   | <kbd>Space</kbd>          | Pauses or resumes automatic advance                |
+| Mute / Unmute  | <kbd>M</kbd>              | Toggles video sound (muted by default, remembered) |
+| Close          | <kbd>Esc</kbd>            | Exits the slideshow and returns to the grid        |
 
 On touch devices, swipe left or right to move between files. For videos, drag the timeline to seek. Click the title to open the file page in a new tab.
 
@@ -44,20 +44,20 @@ Check the selection box on individual files, or click **All** in the listing too
 
 | Action          | Keyboard shortcut |
 | --------------- | ----------------- |
-| Select all      | `.`               |
-| Clear selection | `Z`               |
+| Select all      | <kbd>.</kbd>      |
+| Clear selection | <kbd>Z</kbd>      |
 
 ## Bulk actions
 
 With one or more files selected, open the **Actions** menu to apply an operation to the whole selection.
 
-| Action          | Key   | Description                                                |
-| --------------- | ----- | ---------------------------------------------------------- |
-| Assign category | `C`   | Sets a category on all selected files                      |
-| Flag as safe    | `V`   | Marks selected files as safe content                       |
-| Flag as unsafe  | `F`   | Marks selected files as not safe for work (NSFW)           |
-| Approve         | —     | Publishes selected files held in the moderation queue      |
-| Delete          | `Del` | Permanently removes selected files (confirmation required) |
+| Action          | Key            | Description                                                |
+| --------------- | -------------- | ---------------------------------------------------------- |
+| Assign category | <kbd>C</kbd>   | Sets a category on all selected files                      |
+| Flag as safe    | <kbd>V</kbd>   | Marks selected files as safe content                       |
+| Flag as unsafe  | <kbd>F</kbd>   | Marks selected files as not safe for work (NSFW)           |
+| Approve         | —              | Publishes selected files held in the moderation queue      |
+| Delete          | <kbd>Del</kbd> | Permanently removes selected files (confirmation required) |
 
 ::: warning
 Deleting files is permanent and can't be undone.
@@ -66,7 +66,7 @@ Deleting files is permanent and can't be undone.
 ### Assign category
 
 1. Select the target files, or click **All**.
-2. Open the **Actions** menu and choose **Assign category**, or press `C`.
+2. Open the **Actions** menu and choose **Assign category**, or press <kbd>C</kbd>.
 3. Pick a category from the dropdown and confirm.
 
 The category is applied to all selected files at once. Categories are managed at [Categories settings](../settings/categories.md).

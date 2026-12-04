@@ -97,6 +97,7 @@
   from {
     clip-path: inset(0 100% 0 0);
   }
+
   to {
     clip-path: inset(0 0 0 0);
   }
@@ -523,4 +524,21 @@
 
 .embed-responsive-1by1::before {
   padding-top: 100%;
+}
+
+.vp-doc kbd {
+  display: inline-block;
+  min-width: 1.6em;
+  padding: 0.1em 0.45em;
+  font-family: var(--vp-font-family-mono);
+  font-size: 0.8em;
+  line-height: 1.4;
+  text-align: center;
+  color: var(--vp-c-text-1);
+  background: var(--vp-c-bg-soft);
+  border: 1px solid var(--vp-c-divider);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  box-shadow: 0 1px 0 var(--vp-c-divider);
+  white-space: nowrap;
 }

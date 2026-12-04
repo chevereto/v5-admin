@@ -42,8 +42,8 @@ Check the selection box on individual albums, or click **All** in the listing to
 
 | Action          | Keyboard shortcut |
 | --------------- | ----------------- |
-| Select all      | `.`               |
-| Clear selection | `Z`               |
+| Select all      | <kbd>.</kbd>               |
+| Clear selection | <kbd>Z</kbd>               |
 
 ## Bulk actions
 
@@ -51,7 +51,7 @@ With one or more albums selected, open the **Actions** menu to apply an operatio
 
 | Action | Key   | Description                                                 |
 | ------ | ----- | ----------------------------------------------------------- |
-| Delete | `Del` | Permanently removes selected albums (confirmation required) |
+| Delete | <kbd>Del</kbd> | Permanently removes selected albums (confirmation required) |
 
 ::: warning
 Deleting an album also deletes all of its files and all of its sub-albums, including their files. This is permanent and can't be undone.

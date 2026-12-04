@@ -18,7 +18,7 @@ Sections from an edition you don't have are marked with an edition badge. You ca
 
 ## Saving changes
 
-Click **Save changes** at the bottom of the page, or press `Ctrl` + `Enter` (`Cmd` + `Enter` on macOS), to save the current section. If an input isn't valid, nothing is saved and the input shows a message explaining what to fix.
+Click **Save changes** at the bottom of the page, or press <kbd>Ctrl</kbd> + <kbd>Enter</kbd> (<kbd>Cmd</kbd> + <kbd>Enter</kbd> on macOS), to save the current section. If an input isn't valid, nothing is saved and the input shows a message explaining what to fix.
 
 Some sections manage a list of items instead of a form, so they have no **Save changes** button. Each item is saved as you add, edit or delete it:
 
