@@ -38,7 +38,7 @@ Below the chart, the dashboard displays the current cumulative totals for the in
 
 ## News
 
-Displays the latest news from Chevereto, including announcements and release notes, so you can stay up to date with new versions and changes.
+Displays the latest news from Chevereto, including announcements and release notes, so you can stay up to date with new versions and changes. News are sourced from the official [Chevereto blog](https://blog.chevereto.com).
 
 ## System
 

@@ -17,14 +17,14 @@ Files are displayed as a full-screen, responsive image grid. Use the sort menu n
 
 ## Slideshow
 
-Click **Slideshow** next to the sort menu to play the current listing full-screen, starting from the first file in the current sort order. Images advance every 5 seconds; videos play to the end before moving on. When it reaches the end of the loaded files, the slideshow loads more files and continues into the next page.
+Click **Slideshow** next to the sort menu to play the current listing full-screen, starting from the first file in the current sort order. Images advance automatically; videos play to the end before moving on. When it reaches the end of the loaded files, the slideshow loads more files and continues into the next page.
 
-| Control        | Keyboard | Description                                         |
-| -------------- | -------- | --------------------------------------------------- |
-| Previous, Next | `←` `→`  | Moves to the previous or next file                  |
-| Play / Pause   | `Space`  | Pauses or resumes automatic advance                 |
-| Mute / Unmute  | `M`      | Toggles video sound (muted by default, remembered)  |
-| Close          | `Esc`    | Exits the slideshow and returns to the grid         |
+| Control        | Keyboard | Description                                        |
+| -------------- | -------- | -------------------------------------------------- |
+| Previous, Next | `←` `→`  | Moves to the previous or next file                 |
+| Play / Pause   | `Space`  | Pauses or resumes automatic advance                |
+| Mute / Unmute  | `M`      | Toggles video sound (muted by default, remembered) |
+| Close          | `Esc`    | Exits the slideshow and returns to the grid        |
 
 On touch devices, swipe left or right to move between files. For videos, drag the timeline to seek. Click the title to open the file page in a new tab.
 

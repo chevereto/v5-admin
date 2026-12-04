@@ -4,17 +4,9 @@ Your admin account is a regular Chevereto user account with the **Administrator*
 
 ## The admin account
 
-You enter the username, email and password for the admin account when you install Chevereto, in either of these places:
+You enter the username, email and password for the admin account when you install Chevereto.
 
-- The web installer.
-- The `install` command:
-
-```sh
-app/bin/cli -C install \
-    -u admin \
-    -e admin@example.com \
-    -x 'a-strong-password'
-```
+On Chevereto Cloud the admin account is created for you, and we email you its password.
 
 There is nothing special about this first account. It is an account with the Administrator role, and you can rename it, change its email or [give the role to someone else](granting-roles.md).
 

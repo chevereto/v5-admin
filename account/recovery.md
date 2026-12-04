@@ -20,6 +20,10 @@ app/bin/cli -C password-reset -u admin -x 'a-strong-password'
 
 The command also works for accounts that never had a password, such as accounts created with a login provider. See the [CLI reference](https://v5-docs.chevereto.com/application/reference/cli) for how to run commands in your installation.
 
+::: tip Chevereto Cloud
+In Chevereto Cloud you don't need CLI access. Simply click **Password reset** in the menu on the app management page.
+:::
+
 ## Lost two-factor device
 
 Another administrator can turn off two-factor authentication for you: open your account at `/dashboard/user/{id}/security` and click **Disable**. Then sign in with your password and set up 2FA again with your new device.
