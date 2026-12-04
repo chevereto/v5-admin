@@ -3,7 +3,7 @@ import { join } from 'node:path'
 import { defineConfig } from 'vitepress'
 import { nav, sidebar } from './sidebar'
 import { OG_HEIGHT, OG_WIDTH, ogImagePath, writeOgImages, type OgPage } from './og'
-import { SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from './site'
+import { GA_ID, GH_REPO, SITE_DESCRIPTION, SITE_TITLE, SITE_URL, TWITTER_SITE } from './site'
 
 // Pages seen by transformHead during the build; their social cards are rendered in buildEnd.
 const ogPages = new Map<string, OgPage>()
@@ -55,7 +55,7 @@ export default defineConfig({
       ['meta', { property: 'og:image:height', content: String(OG_HEIGHT) }],
       ['meta', { property: 'og:image:alt', content: fullTitle }],
       ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
-      ['meta', { name: 'twitter:site', content: '@chevereto' }],
+      ['meta', { name: 'twitter:site', content: TWITTER_SITE }],
       ['meta', { name: 'twitter:title', content: fullTitle }],
       ['meta', { name: 'twitter:description', content: description || SITE_DESCRIPTION }],
       ['meta', { name: 'twitter:image', content: image }],
@@ -114,14 +114,14 @@ export default defineConfig({
       {},
       `(function(){var m=${JSON.stringify(legacyRedirects)},p=location.pathname,s=location.search+location.hash,c=p.replace(/\\/index\\.html$/,'/').replace(/\\.html$/,''),r=m[c.replace(/\\/$/,'')];if(r)location.replace(r+s);else if(c!==p)history.replaceState(null,'',c+s)})()`,
     ],
-    ['script', { async: '', src: 'https://www.googletagmanager.com/gtag/js?id=G-PMCCSB7M4L' }],
+    ['script', { async: '', src: `https://www.googletagmanager.com/gtag/js?id=${GA_ID}` }],
     [
       'script',
       {},
       `window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
-      gtag('config', 'G-PMCCSB7M4L');`,
+      gtag('config', '${GA_ID}');`,
     ],
   ],
 
@@ -161,7 +161,7 @@ export default defineConfig({
     outline: { level: [2, 3] },
 
     editLink: {
-      pattern: 'https://github.com/chevereto/v5-admin/edit/main/:path',
+      pattern: `https://github.com/${GH_REPO}/edit/main/:path`,
       text: 'Edit this page on GitHub',
     },
 
