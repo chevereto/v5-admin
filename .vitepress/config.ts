@@ -3,9 +3,7 @@ import { join } from 'node:path'
 import { defineConfig } from 'vitepress'
 import { nav, sidebar } from './sidebar'
 import { OG_HEIGHT, OG_WIDTH, ogImagePath, writeOgImages, type OgPage } from './og'
-import { SITE_TITLE, SITE_URL } from './site'
-
-const SITE_DESCRIPTION = 'Chevereto V5 Admin Manual'
+import { SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from './site'
 
 // Pages seen by transformHead during the build; their social cards are rendered in buildEnd.
 const ogPages = new Map<string, OgPage>()
@@ -109,10 +107,12 @@ export default defineConfig({
     ['meta', { name: 'theme-color', content: '#006edb' }],
     ['meta', { name: 'msapplication-TileColor', content: '#000000' }],
     // GitHub Pages can't issue server redirects: rewrite legacy `*.html` URLs and renamed pages before the app boots.
+    // A renamed page is served as 404.html, whose markup can't hydrate the target page (VitePress loads the
+    // content-less lean chunk on first load), so it needs a full navigation; a `.html` strip keeps the same page.
     [
       'script',
       {},
-      `(function(){var m=${JSON.stringify(legacyRedirects)},p=location.pathname,c=p.replace(/\\/index\\.html$/,'/').replace(/\\.html$/,'');c=m[c.replace(/\\/$/,'')]||c;if(c!==p)history.replaceState(null,'',c+location.search+location.hash)})()`,
+      `(function(){var m=${JSON.stringify(legacyRedirects)},p=location.pathname,s=location.search+location.hash,c=p.replace(/\\/index\\.html$/,'/').replace(/\\.html$/,''),r=m[c.replace(/\\/$/,'')];if(r)location.replace(r+s);else if(c!==p)history.replaceState(null,'',c+s)})()`,
     ],
     ['script', { async: '', src: 'https://www.googletagmanager.com/gtag/js?id=G-PMCCSB7M4L' }],
     [
