@@ -526,6 +526,28 @@
   padding-top: 100%;
 }
 
+/* Screenshots and recordings in the manual (ported from .vuepress/styles/index.styl) */
+.float-left {
+  float: left;
+}
+
+.margin-right-1em {
+  margin-right: 1em;
+}
+
+.media-screen {
+  max-width: 100%;
+  height: auto;
+}
+
+h1+.media-screen,
+h2+.media-screen,
+h3+.media-screen,
+h4+.media-screen {
+  margin-top: 1em;
+  display: block;
+}
+
 .vp-doc kbd {
   display: inline-block;
   min-width: 1.6em;
