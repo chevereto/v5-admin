@@ -8,6 +8,7 @@ import { createRequire } from 'node:module'
 import { fileURLToPath } from 'node:url'
 import satori from 'satori'
 import { Resvg } from '@resvg/resvg-js'
+import { SITE_TITLE, SITE_URL } from './site'
 
 const require = createRequire(import.meta.url)
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
@@ -69,7 +70,7 @@ function card({ path: pagePath, title, description }: OgPage) {
       // Header: logo + site name
       el('div', { display: 'flex', alignItems: 'center', gap: 24 }, [
         { type: 'img', props: { src: logo, width: 72, height: 72, style: { borderRadius: 18 } } },
-        el('div', { fontSize: 34, fontWeight: 600, letterSpacing: -0.5 }, 'Chevereto V5 Admin'),
+        el('div', { fontSize: 34, fontWeight: 600, letterSpacing: -0.5 }, SITE_TITLE),
       ]),
 
       // Body: section, title, description
@@ -109,7 +110,7 @@ function card({ path: pagePath, title, description }: OgPage) {
       ].filter(Boolean)),
 
       // Footer: domain + brand gradient bar
-      el('div', { display: 'flex', fontSize: 26, color: '#7d8da8' }, 'v5-admin.chevereto.com'),
+      el('div', { display: 'flex', fontSize: 26, color: '#7d8da8' }, new URL(SITE_URL).host),
       el('div', {
         position: 'absolute',
         left: 0,

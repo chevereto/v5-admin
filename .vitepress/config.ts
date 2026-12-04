@@ -1,9 +1,10 @@
+import { writeFile } from 'node:fs/promises'
+import { join } from 'node:path'
 import { defineConfig } from 'vitepress'
 import { nav, sidebar } from './sidebar'
 import { OG_HEIGHT, OG_WIDTH, ogImagePath, writeOgImages, type OgPage } from './og'
+import { SITE_TITLE, SITE_URL } from './site'
 
-const SITE_URL = 'https://v5-admin.chevereto.com'
-const SITE_TITLE = 'Chevereto V5 Admin'
 const SITE_DESCRIPTION = 'Chevereto V5 Admin Manual'
 
 // Pages seen by transformHead during the build; their social cards are rendered in buildEnd.
@@ -25,6 +26,9 @@ export default defineConfig({
 
   // Serve and link pages without the `.html` suffix (GitHub Pages resolves `/foo` to `foo.html`).
   cleanUrls: true,
+
+  // Writes sitemap.xml (clean URLs, lastmod from git); robots.txt is written in buildEnd.
+  sitemap: { hostname: SITE_URL },
 
   // Canonical URL plus Open Graph / Twitter card tags for every page.
   transformHead: ({ pageData }) => {
@@ -60,7 +64,13 @@ export default defineConfig({
     ]
   },
 
-  buildEnd: ({ outDir }) => writeOgImages(ogPages.values(), outDir),
+  buildEnd: async ({ outDir }) => {
+    await writeFile(
+      join(outDir, 'robots.txt'),
+      `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`,
+    )
+    await writeOgImages(ogPages.values(), outDir)
+  },
 
   // Content lives at the repo root; keep repo-only files out of the site.
   srcExclude: ['LICENSE', '**/node_modules/**'],
