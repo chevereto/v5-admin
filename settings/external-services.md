@@ -207,7 +207,7 @@ When you save with this option enabled, Chevereto sends a test request with the 
 While enabled, uploads fail if the Project Arachnid service can't be reached or returns an error.
 :::
 
-## Arachnid API username
+## Project Arachnid API username
 
 *Applies only if **Project Arachnid** is **Enabled**.
 
@@ -217,7 +217,7 @@ Determines the Project Arachnid Shield API username.
 | ------ | ----------------------------- |
 | String | Project Arachnid API username |
 
-## Arachnid API password
+## Project Arachnid API password
 
 *Applies only if **Project Arachnid** is **Enabled**.
 
