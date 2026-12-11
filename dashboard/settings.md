@@ -16,6 +16,28 @@ Click the section name next to the **Settings** heading to open the section menu
 
 Sections from an edition you don't have are marked with an edition badge. You can still open them to see what they offer, but their inputs are disabled and changes can't be saved.
 
+## Searching settings
+
+Use settings search to jump straight to a setting without knowing which section it's in. To open it, click **Search** next to the section menu, or press <kbd>Ctrl</kbd> + <kbd>K</kbd> (<kbd>Cmd</kbd> + <kbd>K</kbd> on macOS).
+
+Before you type anything, the search lists every section. As you type, it matches sections and individual settings by their name, their help text and the choices in their dropdown menus. Matching ignores case and accents, matches the start of words and allows small typos in longer words. Each result shows the section, the setting name and the part of its help text or choices that matched. Results from an edition you don't have are marked with an edition badge.
+
+Selecting a result opens its section, scrolls to the setting and briefly highlights it. The page address then points to that setting, so you can bookmark it or share it with other administrators.
+
+| Action               | Keyboard                                                                        |
+| -------------------- | ------------------------------------------------------------------------------- |
+| Open search          | <kbd>Ctrl</kbd> + <kbd>K</kbd> (<kbd>Cmd</kbd> + <kbd>K</kbd> on macOS)         |
+| Move between results | <kbd>↑</kbd> <kbd>↓</kbd>                                                       |
+| Open result          | <kbd>Enter</kbd>                                                                |
+| Open in a new tab    | <kbd>Ctrl</kbd> + <kbd>Enter</kbd> (<kbd>Cmd</kbd> + <kbd>Enter</kbd> on macOS) |
+| Close                | <kbd>Esc</kbd>                                                                  |
+
+You can also close the search by clicking outside it. The search remembers your last query until you close the browser tab, so reopening it brings back your previous results.
+
+::: tip
+Settings are indexed in the language you're using the dashboard in, so search with the words you see on screen.
+:::
+
 ## Saving changes
 
 Click **Save changes** at the bottom of the page, or press <kbd>Ctrl</kbd> + <kbd>Enter</kbd> (<kbd>Cmd</kbd> + <kbd>Enter</kbd> on macOS), to save the current section. If an input isn't valid, nothing is saved and the input shows a message explaining what to fix.
