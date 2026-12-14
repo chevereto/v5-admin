@@ -99,7 +99,7 @@ export default {
           items: [
             { text: 'Website', link: 'https://chevereto.com' },
             { text: 'Community', link: 'https://chevereto.com/community/' },
-            { text: 'Discord', link: 'https://chevereto.com/go/discord' },
+            { text: 'Links', link: 'https://v5-docs.chevereto.com/introduction/get-started/links' },
           ],
         },
       ],
