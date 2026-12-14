@@ -6,8 +6,8 @@ Pages are extra content for your website, such as terms of service, privacy poli
 
 Visible pages are listed in the **About** menu (question mark icon) at the top right of the website.
 
-::: tip Lite/Pro feature
-Pages are available in Chevereto Lite and Pro. If `CHEVERETO_ENABLE_PAGES` is set to `0`, pages can't be managed and page URLs return 404. See [Toggles](https://v5-docs.chevereto.com/application/configuration/environment.html#toggles).
+::: tip Pro feature
+Pages are available in Chevereto Pro. If `CHEVERETO_ENABLE_PAGES` is set to `0`, pages can't be managed and page URLs return 404. See [Toggles](https://v5-docs.chevereto.com/application/configuration/environment.html#toggles).
 :::
 
 ## Default pages

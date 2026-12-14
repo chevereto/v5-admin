@@ -4,8 +4,8 @@
 
 The consent screen is a full-page age verification gate that visitors must accept before they can browse your website. It is meant for websites with adult content, where minors shouldn't be allowed.
 
-::: tip Lite/Pro feature
-The consent screen is available in Chevereto Lite and Pro. If `CHEVERETO_ENABLE_CONSENT_SCREEN` is set to `0`, the consent screen is always disabled, whatever is set here.
+::: tip Pro feature
+The consent screen is available in Chevereto Pro. If `CHEVERETO_ENABLE_CONSENT_SCREEN` is set to `0`, the consent screen is always disabled, whatever is set here.
 :::
 
 ## How the consent screen works

@@ -6,8 +6,8 @@ Users settings control how people sign up, what new accounts need before they ca
 
 Some of these settings can't be changed in [Single profile](./website.md#website-mode) website mode: signups are always disabled, and **Require email confirmation**, **Require email for social signup** and **Minimum age required** are locked.
 
-::: tip Lite/Pro feature
-Custom user settings are available in Chevereto Lite and Pro. If `CHEVERETO_ENABLE_USERS_CUSTOM` is set to `0`, these settings are locked to their defaults: **Require email confirmation** and **Require email for social signup** enabled, **Notify on user signup** disabled, no minimum age, `1` MB avatars and `2` MB backgrounds. See [Toggles](https://v5-docs.chevereto.com/application/configuration/environment.html#toggles).
+::: tip Pro feature
+Custom user settings are available in Chevereto Pro. If `CHEVERETO_ENABLE_USERS_CUSTOM` is set to `0`, these settings are locked to their defaults: **Require email confirmation** and **Require email for social signup** enabled, **Notify on user signup** disabled, no minimum age, `1` MB avatars and `2` MB backgrounds. See [Toggles](https://v5-docs.chevereto.com/application/configuration/environment.html#toggles).
 :::
 
 ## Enable signups

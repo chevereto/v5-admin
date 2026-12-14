@@ -104,7 +104,7 @@ Files are uploaded with `Cache-Control: public, max-age=31536000`, so CDNs and b
 
 Upload storage supports Alibaba Cloud OSS, Amazon S3, Backblaze B2 (legacy API), FTP, Google Cloud, Local, Microsoft Azure, OpenStack, S3 compatible and SFTP. Check [Storage providers](../integrations/storage-providers.md) for setup instructions for each one.
 
-Chevereto Free and Lite can use Local, Amazon S3 and S3 compatible. All providers are available in Chevereto Pro. Providers not available in your edition are listed with a `*` and can't be selected.
+Chevereto Free can use Local, Amazon S3 and S3 compatible. All providers are available in Chevereto Pro. Providers not available in your edition are listed with a `*` and can't be selected.
 
 - If `CHEVERETO_ENABLE_EXTERNAL_STORAGE_PROVIDERS` is set to `0`, only Local can be selected.
 - If `CHEVERETO_ENABLE_LOCAL_STORAGE` is set to `0`, Local isn't offered and files can't be stored on your website's server, so uploads fail with `No storage available` unless there's an active storage for the uploaded file type.

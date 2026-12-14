@@ -4,8 +4,8 @@
 
 Watermark settings control the image (such as a logo) that is placed on top of uploaded images. Useful for branding and to discourage unattributed use of your content.
 
-::: tip Lite/Pro feature
-Watermarks are available in Chevereto Lite and Pro. If `CHEVERETO_ENABLE_UPLOAD_WATERMARK` is set to `0`, watermarks are disabled and these settings can't be changed. See [Toggles](https://v5-docs.chevereto.com/application/configuration/environment.html#toggles).
+::: tip Pro feature
+Watermarks are available in Chevereto Pro. If `CHEVERETO_ENABLE_UPLOAD_WATERMARK` is set to `0`, watermarks are disabled and these settings can't be changed. See [Toggles](https://v5-docs.chevereto.com/application/configuration/environment.html#toggles).
 :::
 
 ::: warning Watermarks are permanent

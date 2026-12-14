@@ -4,8 +4,8 @@
 
 Login providers let users sign up and log in with an existing account from a third-party service, such as Google, GitHub or Discord. Here you turn each provider on or off and enter the application credentials it needs.
 
-::: tip Lite/Pro feature
-Login providers are available in Chevereto Lite and Pro. In other editions this page is read-only and every provider shows as disabled. If `CHEVERETO_ENABLE_LOGIN_PROVIDERS` is set to `0`, no provider is offered to users, whatever is set here.
+::: tip Pro feature
+Login providers are available in Chevereto Pro. In Chevereto Free this page is read-only and every provider shows as disabled. If `CHEVERETO_ENABLE_LOGIN_PROVIDERS` is set to `0`, no provider is offered to users, whatever is set here.
 :::
 
 ## How login providers work

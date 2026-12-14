@@ -129,8 +129,8 @@ If `CHEVERETO_ENABLE_POWERED_BY_SETTING` is set to `0`, this setting isn't shown
 
 ## Likes
 
-::: tip Lite/Pro feature
-This setting is available in Chevereto Lite and Pro.
+::: tip Pro feature
+This setting is available in Chevereto Pro.
 :::
 
 Toggles the likes functionality.
@@ -146,8 +146,8 @@ Likes are always disabled when the [website mode](#website-mode) is **Single pro
 
 ## Followers
 
-::: tip Lite/Pro feature
-This setting is available in Chevereto Lite and Pro.
+::: tip Pro feature
+This setting is available in Chevereto Pro.
 :::
 
 Toggles the followers functionality.

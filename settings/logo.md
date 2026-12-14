@@ -4,8 +4,8 @@
 
 Logo settings control the logo shown in the website top bar and on the maintenance page, and the favicon used as the website icon.
 
-::: tip Lite/Pro feature
-Custom logo and favicon are available in Chevereto Lite and Pro. If `CHEVERETO_ENABLE_LOGO_CUSTOM` is set to `0`, the logo settings can't be changed and the default vector logo is used. If `CHEVERETO_ENABLE_FAVICON` is set to `0`, the default favicon is used. See [Toggles](https://v5-docs.chevereto.com/application/configuration/environment.html#toggles).
+::: tip Pro feature
+Custom logo and favicon are available in Chevereto Pro. If `CHEVERETO_ENABLE_LOGO_CUSTOM` is set to `0`, the logo settings can't be changed and the default vector logo is used. If `CHEVERETO_ENABLE_FAVICON` is set to `0`, the default favicon is used. See [Toggles](https://v5-docs.chevereto.com/application/configuration/environment.html#toggles).
 :::
 
 ## Logo type

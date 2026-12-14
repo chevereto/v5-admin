@@ -4,8 +4,8 @@
 
 Homepage settings control what visitors see at your website root (`/`): a landing cover with a title, a paragraph and a call to action button, optionally followed by a list of images, or another route served in its place.
 
-::: tip Lite/Pro feature
-Cover images, title, paragraph and call to action settings are available in Chevereto Lite and Pro. If `CHEVERETO_ENABLE_HOMEPAGE_CUSTOM` is set to `0`, these settings can't be changed and the defaults are used. See [Toggles](https://v5-docs.chevereto.com/application/configuration/environment.html#toggles).
+::: tip Pro feature
+Cover images, title, paragraph and call to action settings are available in Chevereto Pro. If `CHEVERETO_ENABLE_HOMEPAGE_CUSTOM` is set to `0`, these settings can't be changed and the defaults are used. See [Toggles](https://v5-docs.chevereto.com/application/configuration/environment.html#toggles).
 :::
 
 ::: warning Single profile mode

@@ -63,8 +63,8 @@ In Chevereto 5 this setting has no effect. Pages with NSFW content use the NSFW 
 
 ## Lock NSFW editing
 
-::: tip Lite/Pro feature
-This setting is available in Chevereto Lite and Pro.
+::: tip Pro feature
+This setting is available in Chevereto Pro.
 :::
 
 Toggles whether users can change the NSFW flag of their files.
