@@ -26,9 +26,9 @@ Determines the document title for the homepage. It's also used when the [homepag
 
 Determines a brief summary of your website. It's used as the default meta description, which search engines and link previews may show, and as the description of the web app manifest.
 
-| Type   | Example                              |
-| ------ | ------------------------------------ |
-| String | `A free image hosting service`       |
+| Type   | Example                        |
+| ------ | ------------------------------ |
+| String | `A free image hosting service` |
 
 ## Default time zone
 
@@ -42,10 +42,10 @@ Toggles the search functionality.
 
 Search allows users to find files, albums and users based on a search query.
 
-| Value    | Effect                   |
-| -------- | ------------------------ |
-| Enabled  | Enable search (default)  |
-| Disabled | Disable search           |
+| Value    | Effect                  |
+| -------- | ----------------------- |
+| Enabled  | Enable search (default) |
+| Disabled | Disable search          |
 
 This setting doesn't affect administrators and content managers, who can always search.
 
@@ -127,6 +127,51 @@ Showing "Powered by Chevereto" lets others know the software behind your website
 
 If `CHEVERETO_ENABLE_POWERED_BY_SETTING` is set to `0`, this setting isn't shown. If `CHEVERETO_ENABLE_FORCE_POWERED_BY_FOOTER` is set to `1`, the link is always shown, whatever is set here. See [Toggles](https://v5-docs.chevereto.com/application/configuration/environment.html#toggles).
 
+## Manuals
+
+::: tip Pro feature
+This setting is available in Chevereto Pro.
+:::
+
+Toggles the manual links in the **About** menu.
+
+When enabled, everyone gets a **User manual** link, and administrators also get an **Admin manual** link. These links are listed after your [pages](pages.md) and open in a new tab.
+
+| Value    | Effect                                   |
+| -------- | ---------------------------------------- |
+| Enabled  | Show manuals in the About menu (default) |
+| Disabled | Hide manuals from the About menu         |
+
+If `CHEVERETO_ENABLE_MANUALS_CUSTOM` is set to `0`, manuals are always shown with the default URLs, whatever is set here.
+
+## User manual URL
+
+::: tip Pro feature
+This setting is available in Chevereto Pro.
+:::
+
+*Applies only if [manuals](#manuals) is enabled.
+
+Determines the URL of the **User manual** link. Leave it empty to use the default URL.
+
+| Type | Example                                    |
+| ---- | ------------------------------------------ |
+| URL  | `https://v5-user.chevereto.com/` (default) |
+
+## Admin manual URL
+
+::: tip Pro feature
+This setting is available in Chevereto Pro.
+:::
+
+*Applies only if [manuals](#manuals) is enabled.
+
+Determines the URL of the **Admin manual** link. Leave it empty to use the default URL.
+
+| Type | Example                                     |
+| ---- | ------------------------------------------- |
+| URL  | `https://v5-admin.chevereto.com/` (default) |
+
 ## Likes
 
 ::: tip Pro feature
@@ -165,10 +210,10 @@ Followers are always disabled when the [website mode](#website-mode) is **Single
 
 Determines the website mode, which affects how your installation works. You can switch the website mode anytime.
 
-| Value          | Effect                                                       |
-| -------------- | ------------------------------------------------------------ |
-| Multi-user     | A community website where users interact (default)           |
-| Single profile | A single-user website centered on one user profile           |
+| Value          | Effect                                             |
+| -------------- | -------------------------------------------------- |
+| Multi-user     | A community website where users interact (default) |
+| Single profile | A single-user website centered on one user profile |
 
 In **Single profile** mode:
 
@@ -223,10 +268,10 @@ Determines the user content privacy mode.
 
 Privacy is set per album, and files inherit the privacy of their album. Forced modes override the privacy selected by users.
 
-| Value                                | Effect                                                                         |
-| ------------------------------------ | ------------------------------------------------------------------------------ |
-| Default                              | Users choose the privacy of their own content (default)                        |
-| Force private (self)                 | User content is private, only the owner can see it                             |
-| Force private (anyone with the link) | User content is private, but anyone with the link can see it                   |
+| Value                                | Effect                                                       |
+| ------------------------------------ | ------------------------------------------------------------ |
+| Default                              | Users choose the privacy of their own content (default)      |
+| Force private (self)                 | User content is private, only the owner can see it           |
+| Force private (anyone with the link) | User content is private, but anyone with the link can see it |
 
 With a forced mode, listings and [random](#random) only show users their own content.
